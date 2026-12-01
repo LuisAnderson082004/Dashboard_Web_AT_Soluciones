@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AT Soluciones S.R.L. | Plataforma Ejecutiva de Buen Gobierno Corporativo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="dropOverlay" class="drop-overlay" aria-hidden="true">
+    <div class="drop-overlay-card">
+      <div class="drop-icon">
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <path d="M12 18v-6"/>
+          <polyline points="9 15 12 12 15 15"/>
+        </svg>
+      </div>
+      <h2>Suelta tu archivo Excel (.xlsx) aquí</h2>
+      <p>AT_Soluciones_Datos_Dashboard_Web.xlsx · AT_Soluciones_Modelo_Financiero_BSC_y_Graficos.xlsx</p>
+    </div>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Vista Detallada</h3>
+          <p id="modalSubtitle"></p>
+        </div>
+        <button id="modalCloseBtn" class="icon-btn" title="Cerrar" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <div id="appShell" class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">AT</div>
+        <div class="brand-text">
+          <div class="brand-name">AT SOLUCIONES S.R.L.</div>
+          <div class="brand-ruc">RUC: 20527736871</div>
+        </div>
+        <button id="sidebarCloseBtn" class="sidebar-collapse-btn" title="Ocultar panel" aria-label="Ocultar panel">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-label">GOBIERNO CORPORATIVO</div>
+      <nav class="nav-list" role="tablist">
+        <button class="nav-item active" data-view="mod1" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1"/><path d="M14 9h1"/><path d="M9 13h1"/><path d="M14 13h1"/>
+          </svg>
+          <span class="nav-text-col"><strong>1. Empresa y Frentes</strong></span>
+          <span class="nav-pill danger" id="navBadgeMod1">6 Brechas</span>
+        </button>
+
+        <button class="nav-item" data-view="mod2" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span class="nav-text-col"><strong>2. Estrategia y Canvas</strong></span>
+          <span class="nav-pill neutral" id="navBadgeMod2">11 KPIs</span>
+        </button>
+
+        <button class="nav-item" data-view="mod3" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/><polygon points="12 7 15 12 12 17 9 12 12 7"/>
+          </svg>
+          <span class="nav-text-col"><strong>3. Entorno, FODA y MPC</strong></span>
+          <span class="nav-pill amber" id="navBadgeMod3">3.20</span>
+        </button>
+
+        <button class="nav-item" data-view="mod4" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="6" height="5" rx="1"/><rect x="15" y="3" width="6" height="5" rx="1"/>
+            <rect x="9" y="16" width="6" height="5" rx="1"/><path d="M6 8v4h12V8"/><path d="M12 12v4"/>
+          </svg>
+          <span class="nav-text-col"><strong>4. Procesos y COSO</strong></span>
+          <span class="nav-pill danger" id="navBadgeMod4">9 Riesgos</span>
+        </button>
+
+        <button class="nav-item" data-view="mod5" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+          <span class="nav-text-col"><strong>5. Finanzas, Caja y Flota</strong></span>
+          <span class="nav-pill danger" id="navBadgeMod5">12.0%</span>
+        </button>
+
+        <button class="nav-item" data-view="mod6" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/>
+          </svg>
+          <span class="nav-text-col"><strong>6. Comercial y Talento</strong></span>
+          <span class="nav-pill danger" id="navBadgeMod6">-92%</span>
+        </button>
+
+        <button class="nav-item" data-view="mod7" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span class="nav-text-col"><strong>7. Órganos y Familia</strong></span>
+          <span class="nav-pill ok" id="navBadgeMod7">33.3%</span>
+        </button>
+
+        <button class="nav-item" data-view="mod8" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span class="nav-text-col"><strong>8. ERM, SMV y Plan</strong></span>
+          <span class="nav-pill danger" id="navBadgeMod8">24%</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-upload" id="sidebarDropzone">
+        <div class="upload-title">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Cargar Datos Excel (.xlsx)
+        </div>
+        <label class="btn-upload-side" for="excelFileInput">Seleccionar archivo .xlsx</label>
+        <input type="file" id="excelFileInput" accept=".xlsx,.xls" hidden />
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="btnApply2027Side" class="btn-scenario-side">Simular Meta 2027</button>
+        <div class="audit-chip" id="auditCuadreChip">Cuadre EE.FF.: S/ 0.00 ✓</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="btn-toggle-sidebar" title="Ocultar o mostrar panel" aria-label="Ocultar o mostrar panel">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="9" y1="3" x2="9" y2="21"/>
+            </svg>
+            <span id="menuToggleLabel">Ocultar panel</span>
+          </button>
+          <div class="topbar-titles">
+            <h1 id="viewTitle">1. Perfil Empresarial, Mapa Regional y 6 Brechas BGC</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="presenter-nav" aria-label="Navegación de módulos">
+            <button id="btnPrevMod" class="pnav-btn" title="Anterior" aria-label="Anterior">&#8592;</button>
+            <span id="modStepCounter" class="pnav-counter">1 / 8</span>
+            <button id="btnNextMod" class="pnav-btn" title="Siguiente" aria-label="Siguiente">&#8594;</button>
+          </div>
+          <button id="btnProjector" class="btn btn-ghost btn-compact" title="Modo Proyector">A+</button>
+          <button id="btnFullscreen" class="btn btn-ghost btn-compact" title="Pantalla Completa">Pantalla</button>
+          <button id="btnExportExcel" class="btn btn-secondary btn-compact" title="Exportar a Excel">Exportar</button>
+          <button id="btnResetAll" class="btn btn-ghost btn-compact" title="Restaurar Base">Restaurar</button>
+          <button id="btnPrint" class="btn btn-ghost btn-compact" title="Imprimir o PDF">PDF</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section id="view-mod1" class="view-section active">
+          <div class="subtab-bar" data-mod="mod1">
+            <button class="subtab-btn active" data-sub="mod1-perfil">Ficha y 4 Socios</button>
+            <button class="subtab-btn" data-sub="mod1-frentes">Mapa Interactivo (4 Frentes)</button>
+            <button class="subtab-btn" data-sub="mod1-brechas">6 Brechas y 5 Principios BGC</button>
+          </div>
+
+          <div id="sub-mod1-perfil" class="subview active">
+            <div class="kpi-grid kpi-grid-4">
+              <div class="kpi-card accent-indigo">
+                <div class="kpi-top"><span class="kpi-label">Trayectoria Sectorial</span><span class="badge ok">Activo / Habido</span></div>
+                <div class="kpi-value">17 años</div>
+                <div class="kpi-foot">Inicio: 10/02/2009 · PRICO Cusco · 0 deuda coactiva</div>
+              </div>
+              <div class="kpi-card accent-teal">
+                <div class="kpi-top"><span class="kpi-label">Capital Social Pagado</span><span class="badge info">S.R.L. Ley 26887</span></div>
+                <div class="kpi-value" id="m1CapSocial">S/ 2,277,080.00</div>
+                <div class="kpi-foot">Patrimonio DJ 2025: S/ 7,390,953.00 (+18.09%)</div>
+              </div>
+              <div class="kpi-card accent-rose">
+                <div class="kpi-top"><span class="kpi-label">Propiedad Familiar</span><span class="badge danger">Conflicto Activo</span></div>
+                <div class="kpi-value">61% / 13%x3</div>
+                <div class="kpi-foot">4 socios Ayti Ttito · Socia 13% firma EE.FF.</div>
+              </div>
+              <div class="kpi-card accent-emerald">
+                <div class="kpi-top"><span class="kpi-label">Ingresos Netos (DJ 2025)</span><span class="badge ok" id="m1IngVar">+2.41%</span></div>
+                <div class="kpi-value" id="m1Ing2025">S/ 22.30M</div>
+                <div class="kpi-foot">UAI: S/ 1.62M (7.28%) · ROE 21.98% · ROA 20.16%</div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3>Ficha Registral y Cumplimiento SUNAT</h3>
+                  <span class="badge amber">Domicilio Discrepante</span>
+                </div>
+                <div id="m1FichaList" class="info-list"></div>
+                <div class="decision-callout amber">
+                  <strong>Recomendación Inmediata (B6):</strong> Uniformizar el domicilio fiscal entre SUNAT (San Sebastián) y EE.FF. (Santiago) y conciliar saldos de CxC/CxP bajo NIIF antes del cierre anual.
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>Composición Societaria Familia Ayti Ttito</h3>
+                  <span class="pill-info">100% Familiar</span>
+                </div>
+                <div class="chart-box chart-sm"><canvas id="chartSocios"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Participación de Socios, Aportes y Alertas BGC</h3>
+              </div>
+              <div class="table-wrap">
+                <table class="exec-table" id="tableSocios">
+                  <thead>
+                    <tr>
+                      <th>Socio</th>
+                      <th>DNI</th>
+                      <th>Desde</th>
+                      <th class="num">Participación</th>
+                      <th class="num">Capital Social (S/)</th>
+                      <th>Rol y Condición de Gobernanza</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod1-frentes" class="subview">
+            <div class="kpi-grid kpi-grid-4">
+              <div class="kpi-card accent-indigo">
+                <div class="kpi-top"><span class="kpi-label">Presencia Nacional</span><span class="badge info">3 Regiones</span></div>
+                <div class="kpi-value">4 Frentes</div>
+                <div class="kpi-foot">Cajamarca/La Libertad, Quillabamba, Cusco, Urubamba</div>
+              </div>
+              <div class="kpi-card accent-rose">
+                <div class="kpi-top"><span class="kpi-label">Cartas Fianza Retenidas</span><span class="badge danger">86.67% Caja</span></div>
+                <div class="kpi-value" id="m1FrentesFianzas">S/ 2,523,913.56</div>
+                <div class="kpi-foot">89.96% concentrado en HIDRANDINA</div>
+              </div>
+              <div class="kpi-card accent-amber">
+                <div class="kpi-top"><span class="kpi-label">22 Fondos Fijos Operativos</span><span class="badge amber">Manual</span></div>
+                <div class="kpi-value" id="m1FrentesFF">S/ 349,383.09</div>
+                <div class="kpi-foot">14 La Libertad · 7 Cajamarca · 1 Cusco</div>
+              </div>
+              <div class="kpi-card accent-teal">
+                <div class="kpi-top"><span class="kpi-label">Flota Estimada*</span><span class="badge neutral">Supuesto ref.</span></div>
+                <div class="kpi-value">40 unid.</div>
+                <div class="kpi-foot">10 unid./frente (8 camionetas 4x4 + 2 grúas)</div>
+              </div>
+            </div>
+
+            <div class="peru-map-layout">
+              <div class="card peru-map-card">
+                <div class="card-head">
+                  <h3>Mapa Cartográfico del Perú (24 Departamentos)</h3>
+                  <div class="preset-bar">
+                    <button class="chip-btn active" data-map-layer="activos">4 Frentes Activos</button>
+                    <button class="chip-btn" data-map-layer="expansion">+ Expansión 2027</button>
+                    <button class="chip-btn" id="btnMapZoomCusco">Zoom Cusco</button>
+                  </div>
+                </div>
+                <div class="peru-stage" id="peruStage">
+                  <svg id="peruSvgMap" viewBox="0 0 460 540" class="peru-svg" role="img" aria-label="Mapa cartográfico interactivo del Perú"></svg>
+                  <div id="peruTooltip" class="map-tooltip" aria-hidden="true"></div>
+                  <div class="map-legend">
+                    <span class="leg-item"><i class="leg-dot north"></i>Norte · HIDRANDINA (F1)</span>
+                    <span class="leg-item"><i class="leg-dot south"></i>Sur · Cusco (F2, F3, F4)</span>
+                    <span class="leg-item"><i class="leg-dot exp"></i>Expansión 2027</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-charts-col">
+                <div class="card" id="mapFrontDetailCard"></div>
+                <div class="card">
+                  <div class="card-head">
+                    <h3>Exposición Financiera por Frente (Nota 01)</h3>
+                    <span class="pill-info">Cartas Fianza vs. Fondos Fijos</span>
+                  </div>
+                  <div class="chart-box chart-sm"><canvas id="chartFrentes"></canvas></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="m1FrentesGrid" class="frentes-grid-4"></div>
+          </div>
+
+          <div id="sub-mod1-brechas" class="subview">
+            <div class="card">
+              <div class="card-head">
+                <h3>5 Principios Fundamentales del Buen Gobierno Corporativo</h3>
+                <span class="pill-info">SMV / OCDE</span>
+              </div>
+              <div id="m1PrincipiosGrid" class="grid-5"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>6 Brechas Críticas de Gobierno Corporativo (B1 a B6)</h3>
+                <span class="badge danger">Diagnóstico Prioritario</span>
+              </div>
+              <div id="m1BrechasGrid" class="grid-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-mod2" class="view-section">
+          <div class="subtab-bar" data-mod="mod2">
+            <button class="subtab-btn active" data-sub="mod2-mvv">Misión, Visión 2030 y Síntesis</button>
+            <button class="subtab-btn" data-sub="mod2-canvas">Business Model Canvas (9)</button>
+            <button class="subtab-btn" data-sub="mod2-kpis">11 KPIs Estratégicos (2025 - 2030)</button>
+          </div>
+
+          <div id="sub-mod2-mvv" class="subview active">
+            <div class="grid-2">
+              <div class="card hero-strategy">
+                <div class="card-head">
+                  <h3>Misión Institucional</h3>
+                  <span class="badge info">Identidad</span>
+                </div>
+                <p id="m2MisionText" class="strategy-quote"></p>
+              </div>
+              <div class="card hero-strategy vision">
+                <div class="card-head">
+                  <h3>Visión Estratégica al 2030</h3>
+                  <span class="badge ok">Horizonte 2030</span>
+                </div>
+                <p id="m2VisionText" class="strategy-quote"></p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>5 Valores Corporativos</h3>
+              </div>
+              <div id="m2ValoresGrid" class="grid-5"></div>
+            </div>
+
+            <div class="impact-banner">
+              <div class="impact-header">
+                <h3>Impacto Combinado del Escenario Simulado</h3>
+                <button class="btn btn-sm btn-outline-light" id="btnApply2027Scenario">Aplicar Meta 2027</button>
+              </div>
+              <div class="impact-metrics">
+                <div class="impact-item">
+                  <span class="impact-k">Capital de Trabajo Liberado</span>
+                  <span class="impact-v" id="impCajaLib">S/ 0.00</span>
+                  <span class="impact-s" id="impLiqNueva">Liquidez libre: 1.32x (12.00%)</span>
+                </div>
+                <div class="impact-item">
+                  <span class="impact-k">Ahorro Anual Flota / Diésel</span>
+                  <span class="impact-v" id="impAhorroFlota">S/ 0.00</span>
+                  <span class="impact-s" id="impMargenProy">Margen UAI proyectado: 7.28%</span>
+                </div>
+                <div class="impact-item">
+                  <span class="impact-k">Ingresos Diversificados Proy.</span>
+                  <span class="impact-v" id="impDivProy">10.0%</span>
+                  <span class="impact-s" id="impDivMeta">Meta 2027: 25.00% fuera HIDRANDINA</span>
+                </div>
+                <div class="impact-item">
+                  <span class="impact-k">Madurez SMV / MPC Proyectado</span>
+                  <span class="impact-v" id="impSmvMpc">23.6% · 3.20</span>
+                  <span class="impact-s" id="impIsoPct">Avance ISO 9001: 0.0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod2-canvas" class="subview">
+            <div class="card">
+              <div class="card-head">
+                <h3>Business Model Canvas (9 Bloques)</h3>
+                <span class="pill-info">Costo Servicios: 91.38% · DJ 2025: S/ 22.30M</span>
+              </div>
+              <div id="canvasBoard" class="canvas-board"></div>
+              <div id="canvasFocusBar" class="decision-callout"></div>
+            </div>
+          </div>
+
+          <div id="sub-mod2-kpis" class="subview">
+            <div class="card">
+              <div class="card-head">
+                <h3>11 KPIs Estratégicos (Base 2025 vs. Meta 2027 y 2030)</h3>
+                <div class="preset-bar" id="kpiFilterBar">
+                  <button class="chip-btn active" data-kpi-filter="Todos">Todos (11)</button>
+                  <button class="chip-btn" data-kpi-filter="Financiero">Financiero</button>
+                  <button class="chip-btn" data-kpi-filter="Mercado">Mercado</button>
+                  <button class="chip-btn" data-kpi-filter="Procesos">Procesos</button>
+                  <button class="chip-btn" data-kpi-filter="Gobernanza">Gobernanza</button>
+                  <button class="chip-btn" data-kpi-filter="Control">Control</button>
+                  <button class="chip-btn" data-kpi-filter="Talento">Talento</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="exec-table" id="tableKpisMaestros">
+                  <thead>
+                    <tr>
+                      <th>Dimensión</th>
+                      <th>Indicador Clave (KPI)</th>
+                      <th>Línea Base</th>
+                      <th>Meta 2027</th>
+                      <th>Meta 2030</th>
+                      <th>Cierre Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-mod3" class="view-section">
+          <div class="subtab-bar" data-mod="mod3">
+            <button class="subtab-btn active" data-sub="mod3-pestel">PESTEL y 5 Fuerzas Porter</button>
+            <button class="subtab-btn" data-sub="mod3-efiefi">Calculadoras EFE (2.11) y EFI (2.28)</button>
+            <button class="subtab-btn" data-sub="mod3-fodacame">FODA Cruzado y CAME (24)</button>
+            <button class="subtab-btn" data-sub="mod3-mpc">MPC vs. Cobra y Elecnor</button>
+          </div>
+
+          <div id="sub-mod3-pestel" class="subview active">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3>Macroentorno PESTEL (6 Dimensiones)</h3>
+                </div>
+                <div id="pestelGrid" class="pestel-grid"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>5 Fuerzas Competitivas de Porter</h3>
+                  <span class="badge danger">Rivalidad 4.2 · Clientes 4.0</span>
+                </div>
+                <div class="chart-box chart-sm"><canvas id="chartPorterRadar"></canvas></div>
+                <div id="porterList" class="compact-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod3-efiefi" class="subview">
+            <div class="kpi-grid kpi-grid-4">
+              <div class="kpi-card accent-rose">
+                <div class="kpi-top"><span class="kpi-label">Puntaje Total EFE</span><span class="badge danger" id="efeBadge">Bajo 2.50</span></div>
+                <div class="kpi-value" id="efeScoreVal">2.11</div>
+                <div class="kpi-foot">Exposición externa alta (A1 HIDRANDINA)</div>
+              </div>
+              <div class="kpi-card accent-amber">
+                <div class="kpi-top"><span class="kpi-label">Puntaje Total EFI</span><span class="badge danger" id="efiBadge">Bajo 2.50</span></div>
+                <div class="kpi-value" id="efiScoreVal">2.28</div>
+                <div class="kpi-foot">Brechas internas D1-D4 eclipsan solvencia</div>
+              </div>
+              <div class="kpi-card accent-indigo">
+                <div class="kpi-top"><span class="kpi-label">Umbral Equilibrio</span><span class="badge info">Referencia</span></div>
+                <div class="kpi-value">2.50 / 4.00</div>
+                <div class="kpi-foot">Escala ponderada 1 a 4</div>
+              </div>
+              <div class="kpi-card accent-emerald">
+                <div class="kpi-top"><span class="kpi-label">Escenario Post-BGC</span><span class="badge neutral">Simulador</span></div>
+                <div style="margin-top:4px; display:flex; gap:8px; flex-wrap:wrap;">
+                  <button id="btnSimEfeEfi2027" class="btn btn-primary btn-sm">Simular Post-BGC</button>
+                  <button id="btnResetEfeEfi" class="btn btn-ghost btn-sm">Base</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3>Matriz EFE (O1-O6 y A1-A6)</h3>
+                  <span class="pill-info">Peso Total: 1.00</span>
+                </div>
+                <div class="table-wrap">
+                  <table class="exec-table compact-table" id="tableEfe">
+                    <thead><tr><th>Cód.</th><th>Factor Externo</th><th class="num">Peso</th><th>Cal.</th><th class="num">Pond.</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>Matriz EFI (F1-F6 y D1-D6)</h3>
+                  <span class="pill-info">Peso Total: 1.00</span>
+                </div>
+                <div class="table-wrap">
+                  <table class="exec-table compact-table" id="tableEfi">
+                    <thead><tr><th>Cód.</th><th>Factor Interno</th><th class="num">Peso</th><th>Cal.</th><th class="num">Pond.</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod3-fodacame" class="subview">
+            <div class="preset-bar">
+              <button class="chip-btn active" data-fc-mode="foda">Matriz FODA Cruzado (12 Estrategias)</button>
+              <button class="chip-btn" data-fc-mode="came">Matriz CAME Detallada (24 Filas)</button>
+            </div>
+
+            <div id="panelFodaCruzado" class="card">
+              <div class="card-head">
+                <h3>Matriz FODA Cruzado (FO, FA, DO y DA)</h3>
+                <span class="pill-info">24 Factores Integrados</span>
+              </div>
+              <div id="fodaGrid" class="grid-2"></div>
+            </div>
+
+            <div id="panelCame24" class="card" style="display:none;">
+              <div class="card-head">
+                <h3>Metodología CAME Factor por Factor (24 Acciones)</h3>
+                <div class="came-toolbar">
+                  <div class="preset-bar" id="cameAxisFilter">
+                    <button class="chip-btn active" data-came-axis="Todos">Todos (24)</button>
+                    <button class="chip-btn" data-came-axis="Corregir">Corregir (6)</button>
+                    <button class="chip-btn" data-came-axis="Afrontar">Afrontar (6)</button>
+                    <button class="chip-btn" data-came-axis="Mantener">Mantener (6)</button>
+                    <button class="chip-btn" data-came-axis="Explotar">Explotar (6)</button>
+                  </div>
+                  <input type="search" id="cameSearchInput" class="search-input" placeholder="Buscar factor o acción..." />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="exec-table" id="tableCame24">
+                  <thead>
+                    <tr>
+                      <th>Eje CAME</th>
+                      <th>Código y Factor FODA</th>
+                      <th>Cruce</th>
+                      <th>Acción Concreta</th>
+                      <th>Responsable y Plazo</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod3-mpc" class="subview">
+            <div class="kpi-grid kpi-grid-4">
+              <div class="kpi-card accent-amber">
+                <div class="kpi-top"><span class="kpi-label">AT Soluciones (Base)</span><span class="badge amber">Brecha -1.50</span></div>
+                <div class="kpi-value" id="m3MpcBase">3.20 / 5</div>
+                <div class="kpi-foot">Rezago en BGC (2), diversificación (2) e ISO (3)</div>
+              </div>
+              <div class="kpi-card accent-emerald">
+                <div class="kpi-top"><span class="kpi-label">AT Soluciones (Proy. BGC)</span><span class="badge ok" id="m3MpcGain">+0.00</span></div>
+                <div class="kpi-value" id="m3MpcProy">3.20 / 5</div>
+                <div class="kpi-foot">Avance con SMV, ISO, liquidez y multicliente</div>
+              </div>
+              <div class="kpi-card accent-teal">
+                <div class="kpi-top"><span class="kpi-label">Elecnor Perú S.A.C.</span><span class="badge info">Competidor 2</span></div>
+                <div class="kpi-value" id="m3MpcElecnor">4.45 / 5</div>
+                <div class="kpi-foot">ISO, fianzas y gobierno corporativo</div>
+              </div>
+              <div class="kpi-card accent-indigo">
+                <div class="kpi-top"><span class="kpi-label">Cobra Perú S.A.</span><span class="badge info">Líder Sector</span></div>
+                <div class="kpi-value" id="m3MpcCobra">4.70 / 5</div>
+                <div class="kpi-foot">Escala nacional y respaldo financiero</div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3>Comparativo Global MPC (1 a 5)</h3>
+                </div>
+                <div class="chart-box chart-sm"><canvas id="chartMpcComp"></canvas></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>Perfil Competitivo (7 Factores Clave)</h3>
+                </div>
+                <div class="chart-box chart-sm"><canvas id="chartMpcRadar"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Matriz de Perfil Competitivo (MPC)</h3>
+                <span class="pill-info">Valoración cualitativa de posicionamiento público de mercado</span>
+              </div>
+              <div class="table-wrap">
+                <table class="exec-table" id="tableMpcDetail">
+                  <thead>
+                    <tr>
+                      <th>Factor Clave de Éxito</th>
+                      <th class="num">Peso</th>
+                      <th class="num">AT (1-5)</th>
+                      <th class="num">AT Pond.</th>
+                      <th class="num">Cobra (1-5)</th>
+                      <th class="num">Cobra Pond.</th>
+                      <th class="num">Elecnor (1-5)</th>
+                      <th class="num">Elecnor Pond.</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-mod4" class="view-section">
+          <div class="subtab-bar" data-mod="mod4">
+            <button class="subtab-btn active" data-sub="mod4-mapa">Mapa de Macroprocesos y COSO</button>
+            <button class="subtab-btn" data-sub="mod4-flujos">3 Flujogramas Interactivos</button>
+            <button class="subtab-btn" data-sub="mod4-coso">Matriz COSO (7 Columnas)</button>
+          </div>
+
+          <div id="sub-mod4-mapa" class="subview active">
+            <div class="card">
+              <div class="card-head">
+                <h3>Mapa Interactivo de Macroprocesos</h3>
+                <span class="pill-info">4 Frentes · 40 Unidades · 22 Fondos Fijos</span>
+              </div>
+              <div id="macroprocesosBoard" class="macro-board"></div>
+              <div id="macroFocusBar" class="decision-callout"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>5 Principios COSO Prioritarios en Brecha</h3>
+                <span class="badge danger">P1, P2, P3, P8 y P11</span>
+              </div>
+              <div id="cosoPrincipiosGrid" class="grid-5"></div>
+            </div>
+          </div>
+
+          <div id="sub-mod4-flujos" class="subview">
+            <div class="preset-bar" id="flowSelectorBar">
+              <button class="chip-btn active" data-flow-id="FL1">6.3.1. Flota y Talleres (R1-R3)</button>
+              <button class="chip-btn" data-flow-id="FL2">6.3.2. Combustible y 22 Fondos Fijos (R4-R6)</button>
+              <button class="chip-btn" data-flow-id="FL3">6.4. Cierre Contable y SUNAT (R7-R9)</button>
+            </div>
+
+            <div class="flow-layout">
+              <div class="card flow-viewer-card">
+                <div class="card-head">
+                  <h3 id="flowTitle">6.3.1. Gestión de Flota, Alquileres y Mantenimiento Externo</h3>
+                  <button id="btnZoomFlow" class="btn btn-primary btn-sm">Ampliar HD</button>
+                </div>
+                <div class="flow-img-frame" id="flowImgFrame">
+                  <img id="flowImg" src="assets/fig_6_2_flujo_flota.png" alt="Flujograma de auditoría COSO" />
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>Riesgos y Controles del Proceso</h3>
+                </div>
+                <p id="flowSummary" class="compact-summary"></p>
+                <div id="flowTagsList" class="flow-tags"></div>
+                <div id="flowRiskDetail" class="decision-callout"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod4-coso" class="subview">
+            <div class="card">
+              <div class="card-head">
+                <h3>Matriz de Auditoría de Procesos COSO (7 Columnas)</h3>
+                <div class="preset-bar" id="cosoFilterBar">
+                  <button class="chip-btn active" data-coso-filter="Todos">Todos (9)</button>
+                  <button class="chip-btn" data-coso-filter="Ausente">Ausente (X)</button>
+                  <button class="chip-btn" data-coso-filter="Débil">Débil</button>
+                  <button class="chip-btn" data-coso-filter="Efectivo">Efectivo</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="exec-table" id="tableMatrizCoso">
+                  <thead>
+                    <tr>
+                      <th>Proceso</th>
+                      <th>ID Riesgo</th>
+                      <th>Descripción del Riesgo</th>
+                      <th>Control / Estado</th>
+                      <th>Control Existente / Propuesto</th>
+                      <th>Tipo</th>
+                      <th>Plan de Acción y Plazo</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-mod5" class="view-section">
+          <div class="subtab-bar" data-mod="mod5">
+            <button class="subtab-btn active" data-sub="mod5-eeff">EE.FF., DJ 2025 y Leasing</button>
+            <button class="subtab-btn" data-sub="mod5-bsc">Mapa Estratégico Interactivo y BSC</button>
+            <button class="subtab-btn" data-sub="mod5-liq">Simulador de Liquidez</button>
+            <button class="subtab-btn" data-sub="mod5-flota">Simulador de Flota y Diésel</button>
+          </div>
+
+          <div id="sub-mod5-eeff" class="subview active">
+            <div class="kpi-grid kpi-grid-6">
+              <div class="kpi-card accent-indigo">
+                <div class="kpi-top"><span class="kpi-label">Total Activo</span><span class="badge ok">S/ 0.00</span></div>
+                <div class="kpi-value" id="m5ActVal">S/ 7.10M</div>
+                <div class="kpi-foot">Caja: S/ 2.91M · Leasing: S/ 2.71M</div>
+              </div>
+              <div class="kpi-card accent-emerald">
+                <div class="kpi-top"><span class="kpi-label">Patrimonio DJ 25</span><span class="badge ok">+18.09%</span></div>
+                <div class="kpi-value" id="m5PatVal">S/ 7.39M</div>
+                <div class="kpi-foot">Oct 2025: S/ 6.67M · Capital: S/ 2.28M</div>
+              </div>
+              <div class="kpi-card accent-teal">
+                <div class="kpi-top"><span class="kpi-label">Endeudamiento</span><span class="badge ok">Bajo</span></div>
+                <div class="kpi-value">8.27%</div>
+                <div class="kpi-foot">Pasivo/Activo DJ 2025 (-54.63%)</div>
+              </div>
+              <div class="kpi-card accent-amber">
+                <div class="kpi-top"><span class="kpi-label">Costo Servicios</span><span class="badge amber">91.38%</span></div>
+                <div class="kpi-value">S/ 16.46M</div>
+                <div class="kpi-foot">Gasto Adm.: 3.19% (S/ 574.3k)</div>
+              </div>
+              <div class="kpi-card accent-emerald">
+                <div class="kpi-top"><span class="kpi-label">ROA / ROE</span><span class="badge ok">DJ 2025</span></div>
+                <div class="kpi-value">20.2% / 22.0%</div>
+                <div class="kpi-foot">UAI: S/ 1,624,714 (Margen 7.28%)</div>
+              </div>
+              <div class="kpi-card accent-indigo">
+                <div class="kpi-top"><span class="kpi-label">ITAN 2026</span><span class="badge info">0.4%</span></div>
+                <div class="kpi-value" id="m5ItanVal">S/ 28,231</div>
+                <div class="kpi-foot">Base Activos Netos: S/ 8,057,643</div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3>Declaración Jurada Anual (2024 vs. 2025)</h3>
+                  <span class="pill-info">DJ SUNAT</span>
+                </div>
+                <div class="chart-box chart-sm"><canvas id="chartOverviewDJ"></canvas></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>Estado de Resultados al 31/10/2025</h3>
+                  <span class="pill-info">Margen UAI: 5.04%</span>
+                </div>
+                <div class="chart-box chart-sm"><canvas id="chartWaterfall"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Flota en Arrendamiento Financiero (Nota 02 · Cuenta 3224)</h3>
+                <span class="badge info">33 Unidades · S/ 2.71M</span>
+              </div>
+              <div class="table-wrap">
+                <table class="exec-table compact-table" id="tableLeasing">
+                  <thead>
+                    <tr><th>Cuenta</th><th>Lote Vehicular</th><th class="num">Unidades</th><th class="num">Importe (S/)</th><th class="num">% Leasing</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod5-bsc" class="subview">
+            <div class="card">
+              <div class="card-head">
+                <h3>Mapa Estratégico Interactivo Causa-Efecto (5 Perspectivas)</h3>
+                <span class="pill-info">Cadena de Valor BGC -> Finanzas</span>
+              </div>
+              <div id="strategyMapBoard" class="smap-board"></div>
+              <div id="smapFocusBar" class="decision-callout"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Matriz Balanced Scorecard (5 Perspectivas · 8 Columnas)</h3>
+              </div>
+              <div class="table-wrap">
+                <table class="exec-table" id="tableOverviewBSC">
+                  <thead>
+                    <tr>
+                      <th>Perspectiva</th>
+                      <th>Cód.</th>
+                      <th>Objetivo Estratégico</th>
+                      <th>Encargado</th>
+                      <th>Plan Operativo Clave</th>
+                      <th>KPI</th>
+                      <th>Responsable</th>
+                      <th>Horizonte</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod5-liq" class="subview">
+            <div class="preset-bar">
+              <button class="chip-btn active" data-liq-preset="base">Actual (12.00% Libre)</button>
+              <button class="chip-btn" data-liq-preset="meta2027">Meta 2027 (25.00% Libre)</button>
+              <button class="chip-btn" data-liq-preset="meta2030">Meta 2030 (40.00% Libre)</button>
+              <button class="chip-btn" data-liq-preset="fullbank">Migración 75% Bancos</button>
+            </div>
+
+            <div class="kpi-grid kpi-grid-4">
+              <div class="kpi-card accent-emerald">
+                <div class="kpi-top"><span class="kpi-label">Caja Libre Simulada</span><span class="badge danger" id="m1PctLibreBadge">12.00%</span></div>
+                <div class="kpi-value" id="m1CajaLibreVal">S/ 349,383.09</div>
+                <div class="kpi-foot" id="m1CajaLibDelta">Liberado: +S/ 0.00</div>
+              </div>
+              <div class="kpi-card accent-rose">
+                <div class="kpi-top"><span class="kpi-label">Caja Restringida</span><span class="badge danger" id="m1PctRestBadge">88.00%</span></div>
+                <div class="kpi-value" id="m1CajaRestVal">S/ 2,562,563.73</div>
+                <div class="kpi-foot">Fianzas + Detracciones BN</div>
+              </div>
+              <div class="kpi-card accent-indigo">
+                <div class="kpi-top"><span class="kpi-label">Liquidez Libre Efectiva</span><span class="badge danger" id="m1LiqBadge">Estrecha</span></div>
+                <div class="kpi-value" id="m1LiqVal">1.32x</div>
+                <div class="kpi-foot">Contable: 11.00x · Pasivo Cte.: <span id="m1PasCte">S/ 264,716.21</span></div>
+              </div>
+              <div class="kpi-card accent-amber">
+                <div class="kpi-top"><span class="kpi-label">Costo Línea Bancaria</span><span class="badge info" id="m1ProtoBadge">Protocolo &lt; 25%</span></div>
+                <div class="kpi-value" id="m1CostoBanco">S/ 0.00</div>
+                <div class="kpi-foot" id="m1CoberturaMeses">Cobertura flota: 1.76 meses</div>
+              </div>
+            </div>
+
+            <div class="sim-layout">
+              <div class="card sim-controls">
+                <div class="card-head">
+                  <h3>Palancas de Liberación de Caja</h3>
+                </div>
+                <div class="control-group">
+                  <div class="control-head">
+                    <label for="slFianzaPct">% Cartas Fianza migrado a línea bancaria</label>
+                    <span class="control-val" id="valFianzaPct">0%</span>
+                  </div>
+                  <input type="range" id="slFianzaPct" min="0" max="100" step="1" value="0" />
+                </div>
+                <div class="contract-checks">
+                  <div class="control-subhead">Contratos incluidos (S/ 2,523,913.56):</div>
+                  <div id="fianzaContractList" class="check-grid"></div>
+                </div>
+                <div class="control-group">
+                  <div class="control-head">
+                    <label for="slDetraccPct">% Detracciones BN liberadas (S/ 38,650.17)</label>
+                    <span class="control-val" id="valDetraccPct">0%</span>
+                  </div>
+                  <input type="range" id="slDetraccPct" min="0" max="100" step="5" value="0" />
+                </div>
+                <div class="control-group">
+                  <div class="control-head">
+                    <label for="slComisionBco">Comisión bancaria anual (%)</label>
+                    <span class="control-val" id="valComisionBco">2.25%</span>
+                  </div>
+                  <input type="range" id="slComisionBco" min="1.00" max="4.50" step="0.25" value="2.25" />
+                </div>
+                <div class="decision-callout" id="m1DecisionCallout"></div>
+              </div>
+
+              <div class="sim-charts-col">
+                <div class="card">
+                  <div class="card-head">
+                    <h3>Composición de Caja (S/ 2,911,946.82)</h3>
+                  </div>
+                  <div class="chart-box chart-sm"><canvas id="chartLiqDonut"></canvas></div>
+                </div>
+                <div class="card">
+                  <div class="card-head">
+                    <h3>Desglose por Contrato y Fondos Fijos</h3>
+                  </div>
+                  <div class="chart-box chart-sm"><canvas id="chartLiqBars"></canvas></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod5-flota" class="subview">
+            <div class="preset-bar">
+              <button class="chip-btn active" data-fleet-preset="base">Base (S/ 16.50 · 30/20)</button>
+              <button class="chip-btn" data-fleet-preset="gps2027">Meta GPS 2027 (32/22)</button>
+              <button class="chip-btn" data-fleet-preset="gps2030">Meta 2030 (34/24 · 35% Alq.)</button>
+              <button class="chip-btn" data-fleet-preset="shock">Choque Diésel (S/ 20.00)</button>
+            </div>
+
+            <div class="kpi-grid kpi-grid-4">
+              <div class="kpi-card accent-indigo">
+                <div class="kpi-top"><span class="kpi-label">Costo Mensual Flota*</span><span class="badge info" id="m2UnidBadge">40 unid.</span></div>
+                <div class="kpi-value" id="m2TotalMes">S/ 198,100.00</div>
+                <div class="kpi-foot" id="m2SplitMes">Alq.: S/ 120.0k (60.6%) · Diésel: S/ 78.1k</div>
+              </div>
+              <div class="kpi-card accent-amber">
+                <div class="kpi-top"><span class="kpi-label">Costo Anualizado</span><span class="badge amber" id="m2PctVentasBadge">10.66% ventas</span></div>
+                <div class="kpi-value" id="m2TotalAnio">S/ 2,377,200.00</div>
+                <div class="kpi-foot" id="m2GalMes">Consumo: 4,733.3 gal/mes</div>
+              </div>
+              <div class="kpi-card accent-emerald">
+                <div class="kpi-top"><span class="kpi-label">Ahorro / Sobrecosto Anual</span><span class="badge neutral" id="m2DeltaBadge">Base</span></div>
+                <div class="kpi-value" id="m2DeltaAnio">S/ 0.00</div>
+                <div class="kpi-foot" id="m2DeltaMes">Mensual: S/ 0.00</div>
+              </div>
+              <div class="kpi-card accent-teal">
+                <div class="kpi-top"><span class="kpi-label">Margen UAI Proyectado</span><span class="badge ok" id="m2MargenDelta">+0.00 pp</span></div>
+                <div class="kpi-value" id="m2MargenProy">7.28%</div>
+                <div class="kpi-foot">Base DJ 2025: 7.28%</div>
+              </div>
+            </div>
+
+            <div class="sim-layout">
+              <div class="card sim-controls">
+                <div class="card-head">
+                  <h3>Parámetros de Flota y Combustible</h3>
+                </div>
+                <div class="control-group">
+                  <div class="control-head"><label for="slDiesel">Precio diésel (S/ galón)</label><span class="control-val" id="valDiesel">S/ 16.50</span></div>
+                  <input type="range" id="slDiesel" min="13.0" max="24.0" step="0.5" value="16.5" />
+                </div>
+                <div class="control-group">
+                  <div class="control-head"><label for="slRendCam">Rendimiento camionetas 4x4</label><span class="control-val" id="valRendCam">30.0 km/gal</span></div>
+                  <input type="range" id="slRendCam" min="24" max="38" step="0.5" value="30" />
+                </div>
+                <div class="control-group">
+                  <div class="control-head"><label for="slRendGru">Rendimiento grúas pesadas</label><span class="control-val" id="valRendGru">20.0 km/gal</span></div>
+                  <input type="range" id="slRendGru" min="15" max="26" step="0.5" value="20" />
+                </div>
+                <div class="control-group">
+                  <div class="control-head"><label for="slPctAlq">% Flota alquilada (máquina seca)</label><span class="control-val" id="valPctAlq">50%</span></div>
+                  <input type="range" id="slPctAlq" min="0" max="100" step="5" value="50" />
+                </div>
+                <div class="control-group">
+                  <div class="control-head"><label for="slProyectos">Frentes operativos activos</label><span class="control-val" id="valProyectos">4 frentes</span></div>
+                  <input type="range" id="slProyectos" min="1" max="8" step="1" value="4" />
+                </div>
+                <div class="assumption-note">
+                  <strong>*Supuesto operativo referencial:</strong> 10 unid./frente (8 cam. + 2 grúas), 50% alquiler (S/ 5,500 y S/ 8,000), 3,500/2,500 km/mes, 30/20 km/gal y diésel S/ 16.50/gal.
+                </div>
+              </div>
+
+              <div class="sim-charts-col">
+                <div class="card">
+                  <div class="card-head">
+                    <h3>Estructura Mensual de Flota (Alquiler vs. Diésel)</h3>
+                  </div>
+                  <div class="chart-box chart-sm"><canvas id="chartFleetStack"></canvas></div>
+                </div>
+                <div class="card">
+                  <div class="card-head">
+                    <h3>Sensibilidad Anual al Precio del Diésel</h3>
+                  </div>
+                  <div class="chart-box chart-sm"><canvas id="chartFleetSens"></canvas></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-mod6" class="view-section">
+          <div class="subtab-bar" data-mod="mod6">
+            <button class="subtab-btn active" data-sub="mod6-comercial">Alerta Comercial (-92%) y Multicliente</button>
+            <button class="subtab-btn" data-sub="mod6-planilla">Planilla PLAME, EsSalud y Cultura</button>
+            <button class="subtab-btn" data-sub="mod6-jefes">Evaluador de Jefes de Proyecto</button>
+          </div>
+
+          <div id="sub-mod6-comercial" class="subview active">
+            <div class="kpi-grid kpi-grid-4">
+              <div class="kpi-card accent-rose">
+                <div class="kpi-top"><span class="kpi-label">Ventas Ene-Oct 2026</span><span class="badge danger" id="m3YtdBadge">-20.17%</span></div>
+                <div class="kpi-value" id="m3Ytd26">S/ 14.38M</div>
+                <div class="kpi-foot" id="m3YtdComp">Ene-Oct 2025: S/ 18.01M</div>
+              </div>
+              <div class="kpi-card accent-rose">
+                <div class="kpi-top"><span class="kpi-label">Shock Sep-Oct 2026</span><span class="badge danger" id="m3ShockBadge">-92.13%</span></div>
+                <div class="kpi-value" id="m3ShockVal">S/ 320,892</div>
+                <div class="kpi-foot" id="m3ShockComp">Sep-Oct 2025: S/ 4,075,723</div>
+              </div>
+              <div class="kpi-card accent-amber">
+                <div class="kpi-top"><span class="kpi-label">EsSalud Oct 2026</span><span class="badge danger" id="m3EssBadge">-41.13%</span></div>
+                <div class="kpi-value" id="m3EssOct">S/ 27,005</div>
+                <div class="kpi-foot" id="m3EssYtd">Acum. Ene-Oct 2026: S/ 346,055</div>
+              </div>
+              <div class="kpi-card accent-indigo">
+                <div class="kpi-top"><span class="kpi-label">Planilla PLAME Proy.</span><span class="badge danger" id="m3PlameBadge">-47.26%</span></div>
+                <div class="kpi-value" id="m3PlameProy">173 trab.</div>
+                <div class="kpi-foot" id="m3PlameSub">Oct 2026: 173 · Pico Oct 2025: 328</div>
+              </div>
+            </div>
+
+            <div class="sim-layout">
+              <div class="card sim-controls">
+                <div class="card-head">
+                  <h3>Simulador Multicliente</h3>
+                </div>
+                <div class="control-group">
+                  <div class="control-head"><label for="slDivPct">% Ventas fuera de HIDRANDINA</label><span class="control-val" id="valDivPct">10%</span></div>
+                  <input type="range" id="slDivPct" min="5" max="60" step="1" value="10" />
+                </div>
+                <div class="control-group">
+                  <div class="control-head"><label for="slNuevosContratos">Nuevos contratos anuales (S/ M)</label><span class="control-val" id="valNuevosContratos">S/ 0.0M</span></div>
+                  <input type="range" id="slNuevosContratos" min="0" max="15" step="0.5" value="0" />
+                </div>
+                <div class="mini-kpi-pair">
+                  <div class="mini-box">
+                    <span class="mini-k">Facturación Proyectada</span>
+                    <span class="mini-v" id="m3SalesProy">S/ 22.30M</span>
+                    <span class="mini-s" id="m3HidrShare">HIDRANDINA: 90.0%</span>
+                  </div>
+                  <div class="mini-box">
+                    <span class="mini-k">Empleo Recuperado</span>
+                    <span class="mini-v" id="m3JobsRec">+0 puestos</span>
+                    <span class="mini-s">Base: 173 trabajadores</span>
+                  </div>
+                </div>
+                <div class="decision-callout" id="m3DecisionCallout"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>Ingresos Netos Mensuales (2019 - 2026)</h3>
+                  <div class="inline-toggles">
+                    <label class="chk-pill"><input type="checkbox" id="chkShow2019" /> 2019</label>
+                    <label class="chk-pill"><input type="checkbox" id="chkShow2024" checked /> 2024</label>
+                    <label class="chk-pill"><input type="checkbox" id="chkShow2025" checked /> 2025</label>
+                    <label class="chk-pill"><input type="checkbox" id="chkShow2026" checked /> 2026</label>
+                  </div>
+                </div>
+                <div class="chart-box"><canvas id="chartCommSales"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod6-planilla" class="subview">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3>Aportes Mensuales EsSalud (2024 - 2026)</h3>
+                  <span class="badge danger">0 en 4ta Categoría</span>
+                </div>
+                <div class="chart-box chart-sm"><canvas id="chartCommEsSalud"></canvas></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>Cultura Organizacional, RIT y SST Eléctrica</h3>
+                </div>
+                <div class="grid-2">
+                  <div class="mini-feature">
+                    <strong>Reglamento Interno (RIT)</strong>
+                    <p>Bandas salariales técnicas, guardias de emergencia y disciplina operativa en los 4 frentes.</p>
+                  </div>
+                  <div class="mini-feature">
+                    <strong>Seguridad Eléctrica (RISST)</strong>
+                    <p>Inspecciones al 100% de EPP dieléctrico, permisos de altura y meta 0 accidentes graves.</p>
+                  </div>
+                  <div class="mini-feature">
+                    <strong>Código de Ética y Canal Seguro</strong>
+                    <p>Cero tolerancia a desvío de combustible o repuestos bajo supervisión del Comité de Ética.</p>
+                  </div>
+                  <div class="mini-feature">
+                    <strong>Bonos por SLA y GPS</strong>
+                    <p>Incentivos semestrales ligados a SLA >= 96% y rendimiento de combustible 32/22 km/galón.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod6-jefes" class="subview">
+            <div class="sim-layout">
+              <div class="card sim-controls">
+                <div class="card-head">
+                  <h3>Evaluador de Jefes de Proyecto (100%)</h3>
+                  <span class="badge info" id="jefesScoreBadge">82.3 / 100</span>
+                </div>
+                <div id="jefesSlidersContainer" class="pillar-list"></div>
+                <div id="jefesCallout" class="decision-callout"></div>
+              </div>
+
+              <div class="sim-charts-col">
+                <div class="card">
+                  <div class="card-head">
+                    <h3>Perfil de Competencias (5 Dimensiones)</h3>
+                  </div>
+                  <div class="chart-box chart-sm"><canvas id="chartJefesRadar"></canvas></div>
+                </div>
+                <div class="card">
+                  <div class="card-head">
+                    <h3>Criterios y Metas Verificables</h3>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="exec-table compact-table" id="tableJefesMeta">
+                      <thead><tr><th>Competencia</th><th class="num">Peso</th><th>Indicador</th><th>Meta</th><th>Mínimo</th></tr></thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-mod7" class="view-section">
+          <div class="subtab-bar" data-mod="mod7">
+            <button class="subtab-btn active" data-sub="mod7-organigrama">Organigrama Actual vs. Propuesto</button>
+            <button class="subtab-btn" data-sub="mod7-directorio">Triángulo, Directorio y Gerencia</button>
+            <button class="subtab-btn" data-sub="mod7-familia">Protocolo Familiar y 3 Comités</button>
+          </div>
+
+          <div id="sub-mod7-organigrama" class="subview active">
+            <div class="preset-bar">
+              <button class="chip-btn active" data-org-mode="propuesto">Propuesto (SMV / COSO)</button>
+              <button class="chip-btn" data-org-mode="actual">Actual (Riesgo Unipersonal)</button>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 id="orgTitle">Organigrama Propuesto de Buen Gobierno Corporativo (SMV / COSO)</h3>
+                <span class="badge ok" id="orgStatusBadge">Segregación Activa</span>
+              </div>
+              <div id="orgDiagramContainer" class="org-stage"></div>
+            </div>
+          </div>
+
+          <div id="sub-mod7-directorio" class="subview">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3>Triángulo de Gobernanza y Directorio</h3>
+                  <span class="badge ok">33.33% Indep. (&gt; 25% SMV)</span>
+                </div>
+                <div class="triangle-cards">
+                  <div class="tri-box"><strong>1. Propiedad</strong><span>4 socios familia Ayti Ttito (61% / 13%x3) + Protocolo Familiar.</span></div>
+                  <div class="tri-box active"><strong>2. Directorio (3)</strong><span>Presidente (61%), Patrimonial (39%) e Independiente (33.33%).</span></div>
+                  <div class="tri-box"><strong>3. Alta Gerencia</strong><span>GG, G. Adm., 4 Jefes, Contador Externo y Auditor Interno.</span></div>
+                </div>
+                <div class="table-wrap" style="margin-top:12px;">
+                  <table class="exec-table compact-table" id="tableDirectorio">
+                    <thead><tr><th>Cargo</th><th>Integración</th><th>Condición SMV</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>7 Funciones Indelegables del Directorio</h3>
+                </div>
+                <div id="funcionesDirList" class="numbered-list"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Alta Gerencia y Segregación Independiente</h3>
+              </div>
+              <div class="table-wrap">
+                <table class="exec-table" id="tableAltaGerencia">
+                  <thead><tr><th>Cargo Ejecutivo / Control</th><th>Titular</th><th>Estado</th><th>Mandato Operativo y de Control</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod7-familia" class="subview">
+            <div class="card">
+              <div class="card-head">
+                <h3>Protocolo Familiar Ayti Ttito (4 Reglas)</h3>
+                <span class="badge danger" id="protoLiveBadge">Dividendos Bloqueados: Caja Libre 12.00% &lt; 25%</span>
+              </div>
+              <div id="protocoloGrid" class="grid-2"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>3 Comités Especiales de Apoyo al Directorio</h3>
+              </div>
+              <div id="comitesGrid" class="grid-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-mod8" class="view-section">
+          <div class="subtab-bar" data-mod="mod8">
+            <button class="subtab-btn active" data-sub="mod8-erm">Cubo COSO y Mapa 5x5</button>
+            <button class="subtab-btn" data-sub="mod8-smv">31 Principios SMV y 22 Fondos</button>
+            <button class="subtab-btn" data-sub="mod8-iso">Gantt ISO 9001:2015</button>
+            <button class="subtab-btn" data-sub="mod8-recs">Recomendaciones y Conclusiones</button>
+          </div>
+
+          <div id="sub-mod8-erm" class="subview active">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3>Cubo COSO II / ERM (8 Componentes)</h3>
+                  <button id="btnZoomCosoCube" class="btn btn-primary btn-sm">Ver Cubo 3D HD</button>
+                </div>
+                <div class="coso-split">
+                  <div id="cosoLayersStack" class="coso-stack"></div>
+                  <div class="coso-preview-col">
+                    <img src="assets/fig_12_1_cubo_coso_erm.png" alt="Cubo COSO II ERM" class="coso-thumb" id="cosoThumbImg" />
+                    <div id="cosoLayerDetail" class="decision-callout"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>Mapa de Calor ERM 5x5 (12 Riesgos)</h3>
+                  <div class="preset-bar">
+                    <button class="chip-btn active" data-erm-mode="inherente">Inherente (<span id="ermAvgInh">14.7</span>)</button>
+                    <button class="chip-btn" data-erm-mode="residual">Residual 2027 (<span id="ermAvgRes">4.0</span>)</button>
+                  </div>
+                </div>
+                <div class="heatmap-wrap">
+                  <div class="hm-y-label">Probabilidad (1 a 5)</div>
+                  <div class="hm-core">
+                    <div id="heatmap5x5" class="heatmap-5x5"></div>
+                    <div class="hm-x-axis"><span>1 · Insignif.</span><span>2 · Menor</span><span>3 · Moderado</span><span>4 · Mayor</span><span>5 · Catastróf.</span></div>
+                  </div>
+                </div>
+                <div id="ermRiskDetail" class="decision-callout"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod8-smv" class="subview">
+            <div class="preset-bar">
+              <button class="chip-btn active" data-gov-preset="base">Diagnóstico Actual</button>
+              <button class="chip-btn" data-gov-preset="q2">Avance Mes 6</button>
+              <button class="chip-btn" data-gov-preset="meta2027">Meta 2027 (70% SMV)</button>
+              <button class="chip-btn" data-gov-preset="meta2030">Meta 2030 (95% SMV)</button>
+            </div>
+
+            <div class="kpi-grid kpi-grid-4">
+              <div class="kpi-card accent-rose">
+                <div class="kpi-top"><span class="kpi-label">Cumplimiento SMV</span><span class="badge danger" id="m4SmvSem">ROJO</span></div>
+                <div class="kpi-value" id="m4SmvVal">23.6%</div>
+                <div class="kpi-foot" id="m4SmvCount">7 de 31 principios · Meta 2027: >= 70%</div>
+              </div>
+              <div class="kpi-card accent-amber">
+                <div class="kpi-top"><span class="kpi-label">22 Fondos Digitales</span><span class="badge danger" id="m4FfSem">0 / 22</span></div>
+                <div class="kpi-value" id="m4FfPct">0.0%</div>
+                <div class="kpi-foot" id="m4FfAmt">S/ 0.00 de S/ 349,383.09</div>
+              </div>
+              <div class="kpi-card accent-indigo">
+                <div class="kpi-top"><span class="kpi-label">Cronograma ISO 9001</span><span class="badge danger" id="m4IsoSem">En inicio</span></div>
+                <div class="kpi-value" id="m4IsoVal">0.0%</div>
+                <div class="kpi-foot" id="m4IsoHitos">0 de 11 hitos completados</div>
+              </div>
+              <div class="kpi-card accent-emerald">
+                <div class="kpi-top"><span class="kpi-label">MPC Proyectado</span><span class="badge amber" id="m4MpcBadge">Base 3.20</span></div>
+                <div class="kpi-value" id="m4MpcProy">3.20 / 5</div>
+                <div class="kpi-foot">Elecnor 4.45 · Cobra 4.70</div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3>5 Pilares SMV y Radar de Madurez</h3>
+                </div>
+                <div class="chart-box chart-sm"><canvas id="chartGovRadar"></canvas></div>
+                <div id="smvSlidersContainer" class="pillar-list" style="margin-top:12px;"></div>
+              </div>
+
+              <div class="sim-charts-col">
+                <div class="card">
+                  <div class="card-head">
+                    <h3>Checklist 31 Principios SMV</h3>
+                    <div class="preset-bar" id="smvPilarFilter">
+                      <button class="chip-btn active" data-smv-pf="Todos">31</button>
+                      <button class="chip-btn" data-smv-pf="P1">P1</button>
+                      <button class="chip-btn" data-smv-pf="P2">P2</button>
+                      <button class="chip-btn" data-smv-pf="P3">P3</button>
+                      <button class="chip-btn" data-smv-pf="P4">P4</button>
+                      <button class="chip-btn" data-smv-pf="P5">P5</button>
+                    </div>
+                  </div>
+                  <div id="smv31Grid" class="smv31-grid"></div>
+                </div>
+
+                <div class="card">
+                  <div class="card-head">
+                    <h3>Digitalización 22 Fondos Fijos (S/ 349,383.09)</h3>
+                  </div>
+                  <div id="ffSlidersContainer" class="ff-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-mod8-iso" class="subview">
+            <div class="card">
+              <div class="card-head">
+                <h3>Cronograma Gantt 12 Meses (11 Hitos BGC / ISO 9001:2015)</h3>
+                <span class="pill-info">4 Fases · Mes 1 a Mes 12</span>
+              </div>
+              <div class="table-wrap">
+                <table class="exec-table compact-table" id="tableIsoHitos">
+                  <thead>
+                    <tr>
+                      <th>Cód.</th>
+                      <th>Fase</th>
+                      <th>Hito de Implementación</th>
+                      <th>Gantt (M1 - M12)</th>
+                      <th>Responsable</th>
+                      <th style="min-width:150px;">Avance</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>5 Cláusulas Clave de ISO 9001:2015</h3>
+              </div>
+              <div id="isoClausulasList" class="info-list"></div>
+            </div>
+          </div>
+
+          <div id="sub-mod8-recs" class="subview">
+            <div class="card">
+              <div class="card-head">
+                <h3>Recomendaciones Priorizadas para AT Soluciones S.R.L.</h3>
+                <div class="preset-bar" id="recFilterBar">
+                  <button class="chip-btn active" data-rec-filter="Todas">Todas (8)</button>
+                  <button class="chip-btn" data-rec-filter="Inmediata">Inmediata (0-90d)</button>
+                  <button class="chip-btn" data-rec-filter="Corto Plazo">Corto Plazo (3-6m)</button>
+                  <button class="chip-btn" data-rec-filter="Mediano Plazo">Mediano Plazo (6-12m)</button>
+                </div>
+              </div>
+              <div id="recsGrid" class="recs-grid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>5 Conclusiones Maestras del Diagnóstico</h3>
+                <span class="badge ok">Síntesis Final</span>
+              </div>
+              <div id="conclusionesList" class="conclusions-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="data-default.js"></script>
+  <script src="peru-map-data.js"></script>
+  <script src="excel-io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
